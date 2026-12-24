@@ -2,6 +2,8 @@
 
 Automated tests for a camera object detector that finds pedestrians and vehicles. The detector is a public pretrained model (YOLOX-tiny). This project is about testing it.
 
+I build this project step by step with the help of AI tools.
+
 ## What is tested
 
 | Area | Question | File |
@@ -9,7 +11,7 @@ Automated tests for a camera object detector that finds pedestrians and vehicles
 | Data | Does every label have an image? Are the boxes valid? | tests/test_data.py |
 | Metrics | Are overlap, recall and precision calculated correctly? | tests/test_metrics.py |
 | Accuracy | Does the detector meet PER-001 to PER-004? | tests/test_detector.py |
-| Robustness | How much gets worse at night, in fog, rain, blur, noise and low sun? | tests/test_detector.py |
+| Robustness | How much gets worse at night, in fog, rain, blur, noise, low sun and with a dirty lens? | tests/test_detector.py |
 | Performance | Is one image processed in 200 ms or less? | tests/test_detector.py |
 | Regression | Is a new version worse than the saved baseline? | tests/test_detector.py |
 
@@ -22,6 +24,7 @@ The requirements and their limits are in `requirements_perception.yaml`. The tes
 | Condition | Recall | Precision | Recall lost | Limit 0.10 |
 |---|---|---|---|---|
 | normal | 0.746 | 0.824 | | |
+| dirty lens | 0.714 | 0.831 | 0.03 | met |
 | fog | 0.695 | 0.822 | 0.05 | met |
 | low sun | 0.690 | 0.831 | 0.06 | met |
 | rain | 0.667 | 0.845 | 0.08 | met |

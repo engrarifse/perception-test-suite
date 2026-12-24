@@ -20,6 +20,7 @@ robustness:               # allowed loss of pedestrian recall compared with the 
   PER-013: {condition: motion_blur, max_loss: 0.10, known_finding: "loses 0.27"}
   PER-014: {condition: noise,       max_loss: 0.10, known_finding: "loses 0.15"}
   PER-015: {condition: low_sun,     max_loss: 0.10}
+  PER-016: {condition: dirty_lens,  max_loss: 0.10}
 
 performance:
   PER-020: {metric: median_ms, at_most: 200}

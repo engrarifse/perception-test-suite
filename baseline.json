@@ -12,5 +12,7 @@
   "noise/pedestrian/recall": 0.6009,
   "noise/pedestrian/precision": 0.8591,
   "low_sun/pedestrian/recall": 0.6901,
-  "low_sun/pedestrian/precision": 0.8305
+  "low_sun/pedestrian/precision": 0.8305,
+  "dirty_lens/pedestrian/recall": 0.7136,
+  "dirty_lens/pedestrian/precision": 0.8306
 }

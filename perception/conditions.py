@@ -41,5 +41,16 @@ def low_sun(img):
     dist = np.hypot(x - w * 0.5, y - h * 0.25) / max(h, w)
     return np.clip(img + (230 * np.exp(-(dist / 0.22) ** 2))[:, :, None], 0, 255).astype(np.uint8)
 
-
-CONDITIONS = {f.__name__: f for f in (night, fog, rain, motion_blur, noise, low_sun)}
+def dirty_lens(img):
+    h, w = img.shape[:2]
+    rng = np.random.default_rng(4)
+    mask = np.zeros((h, w), np.uint8)
+    for _ in range(12):
+        x = int(rng.integers(0, w))
+        y = int(rng.integers(0, h))
+        radius = int(rng.integers(w // 40, w // 12))
+        cv2.circle(mask, (x, y), radius, 255, -1)
+    soft = cv2.GaussianBlur(mask, (0, 0), w / 80) / 255.0
+    dirty = img * (1 - 0.8 * soft[:, :, None])
+    return np.clip(dirty, 0, 255).astype(np.uint8)
+CONDITIONS = {f.__name__: f for f in (night, fog, rain, motion_blur, noise, low_sun, dirty_lens)}
