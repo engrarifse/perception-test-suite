@@ -4,6 +4,10 @@ Automated tests for a camera object detector that finds pedestrians and vehicles
 
 I build this project step by step with the help of AI tools.
 
+## Why I made it
+
+I have tested ADAS cameras, radar and medical imaging systems. A question that kept coming back was how well a perception model holds up outside its test data. This project measures that for one public model, with fixed requirements and tests that can be repeated.
+
 ## What is tested
 
 | Area | Question | File |
@@ -71,3 +75,7 @@ Only the fast tests: `.venv\Scripts\python -m pytest -m unit`
 - Images and labels: COCO128, from github.com/ultralytics/assets
 
 Model and images are downloaded by the script and are not stored in this repository, because they have their own licences.
+
+## Author
+
+Md Arifur Rahman, test engineer in Erlangen, Germany. ISTQB Certified Tester, Foundation Level. My work experience is in automotive and medical validation and in Python test automation.
