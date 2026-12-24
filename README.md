@@ -46,7 +46,7 @@ Install Python 3.12 from python.org, open a terminal in this folder and run:
     .venv\Scripts\python scripts\download_data.py
     .venv\Scripts\python -m pytest --html=reports/report.html --self-contained-html
 
-The download is about 27 MB. Expected result: 30 passed, 3 xfailed.
+The download is about 27 MB. Expected result: 31 passed, 3 xfailed.
 
 To get the table and pictures of missed pedestrians (red box = missed, green box = found):
 
