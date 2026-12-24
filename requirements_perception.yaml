@@ -1,0 +1,28 @@
+# Example requirements, written before the first test run.
+# In a real project these come from the system requirements.
+# known_finding marks a requirement the detector does not meet yet. It was added
+# after the first run. The limits themselves were not changed.
+settings:
+  confidence: 0.30        # detections below this score are ignored
+  iou: 0.50               # overlap needed to count as a hit
+  min_height_px: 24       # smaller labelled objects are not judged
+
+accuracy:
+  PER-001: {group: pedestrian, metric: recall,    at_least: 0.70}
+  PER-002: {group: pedestrian, metric: precision, at_least: 0.80}
+  PER-003: {group: vehicle,    metric: recall,    at_least: 0.70}
+  PER-004: {group: vehicle,    metric: precision, at_least: 0.80}
+
+robustness:               # allowed loss of pedestrian recall compared with the normal image
+  PER-010: {condition: night,       max_loss: 0.10, known_finding: "loses 0.12"}
+  PER-011: {condition: fog,         max_loss: 0.10}
+  PER-012: {condition: rain,        max_loss: 0.10}
+  PER-013: {condition: motion_blur, max_loss: 0.10, known_finding: "loses 0.27"}
+  PER-014: {condition: noise,       max_loss: 0.10, known_finding: "loses 0.15"}
+  PER-015: {condition: low_sun,     max_loss: 0.10}
+
+performance:
+  PER-020: {metric: median_ms, at_most: 200}
+
+regression:
+  PER-030: {max_loss: 0.02}   # small differences between computers are normal

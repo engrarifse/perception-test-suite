@@ -1,0 +1,16 @@
+{
+  "normal/pedestrian/recall": 0.7465,
+  "normal/pedestrian/precision": 0.8238,
+  "night/pedestrian/recall": 0.6244,
+  "night/pedestrian/precision": 0.811,
+  "fog/pedestrian/recall": 0.6948,
+  "fog/pedestrian/precision": 0.8222,
+  "rain/pedestrian/recall": 0.6667,
+  "rain/pedestrian/precision": 0.8452,
+  "motion_blur/pedestrian/recall": 0.4742,
+  "motion_blur/pedestrian/precision": 0.8145,
+  "noise/pedestrian/recall": 0.6009,
+  "noise/pedestrian/precision": 0.8591,
+  "low_sun/pedestrian/recall": 0.6901,
+  "low_sun/pedestrian/precision": 0.8305
+}

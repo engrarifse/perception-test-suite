@@ -1,0 +1,23 @@
+trigger:
+  - main
+
+pool:
+  vmImage: windows-latest
+
+steps:
+  - task: UsePythonVersion@0
+    inputs:
+      versionSpec: '3.12'
+  - script: python -m pip install -r requirements.txt
+    displayName: Install packages
+  - script: python scripts/download_data.py
+    displayName: Download model and images
+  - script: python -m pytest --junitxml=reports/results.xml --html=reports/report.html --self-contained-html
+    displayName: Run tests
+  - task: PublishTestResults@2
+    condition: always()
+    inputs:
+      testResultsFiles: reports/results.xml
+  - publish: reports
+    condition: always()
+    artifact: reports
